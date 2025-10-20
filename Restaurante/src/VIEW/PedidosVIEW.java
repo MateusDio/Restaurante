@@ -68,11 +68,11 @@ public class PedidosVIEW extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Id_Pedido", "Id_Cliente", "Data_Pedido", "Valor_Total"
+                "Id_Pedido", "Cliente", "Data_Pedido", "Valor_Total"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Integer.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
 
             public Class getColumnClass(int columnIndex) {
