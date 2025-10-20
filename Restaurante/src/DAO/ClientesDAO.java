@@ -55,6 +55,10 @@ public class ClientesDAO {
     }
 
     public void deletar(ClientesDTO objClientesDTO) {
+          if (clienteTemPedidos(objClientesDTO.getId_cliente())) {
+        JOptionPane.showMessageDialog(null, "Não é possível excluir o cliente pois ele possui pedidos.");
+        return;
+    }
         String sql = "DELETE FROM cliente WHERE id_clientes = ?";
         conexao = ConexaoDAO.conector();
         try {
@@ -97,4 +101,37 @@ public class ClientesDAO {
             JOptionPane.showMessageDialog(null, "Método editar " + e);
         }
     }
+    
+    public boolean clienteExiste(int id_cliente) {
+    String sql = "SELECT COUNT(*) FROM clientes WHERE id_cliente = ?";
+    conexao = ConexaoDAO.conector();
+    try {
+        pst = conexao.prepareStatement(sql);
+        pst.setInt(1, id_cliente);
+        rs = pst.executeQuery();
+        if (rs.next()) {
+            return rs.getInt(1) > 0;
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, "Erro ao verificar cliente: " + e);
+    }
+    return false;
 }
+    
+    public boolean clienteTemPedidos(int id_cliente) {
+    String sql = "SELECT COUNT(*) FROM pedidos WHERE id_cliente = ?";
+    conexao = ConexaoDAO.conector();
+    try {
+        pst = conexao.prepareStatement(sql);
+        pst.setInt(1, id_cliente);
+        rs = pst.executeQuery();
+        if (rs.next()) {
+            return rs.getInt(1) > 0;
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, "Erro ao verificar pedidos do cliente: " + e);
+    }
+    return false;
+}
+}
+
